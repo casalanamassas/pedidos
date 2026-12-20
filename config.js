@@ -14,7 +14,7 @@ window.CASA_LANA = {
   // 3) Onde a lasanha sai (para calcular o frete por distância)
   //    No Google Maps: toque e segure no local > copie os números (lat, lng)
   // Rua Sete de Setembro, 500 - Santa Rita (ponto exato do Google Maps)
-  cozinha: { lat: -27.0831496, lng: -48.9016076, endereco: "bairro Santa Rita, Brusque" },
+  cozinha: { lat: -27.0831496, lng: -48.9016076, endereco: "Santa Rita, Brusque" },
   cidadePadrao: "Brusque",
   uf: "SC",
 
