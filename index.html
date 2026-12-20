@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Lana | Faça seu pedido</title>
+<meta name="description" content="Lasanhas artesanais da Chef. Faça seu pedido online e receba em casa.">
+<meta name="theme-color" content="#721c2c">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:title" content="Casa Lana | Massas & Gastronomia">
+<meta property="og:description" content="Faça da Casa Lana a sua casa. Peça já!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cinzel:wght@500&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<style>
+  .topo { background: var(--bordo); color: var(--marfim); text-align: center; padding: 20px 16px 18px; }
+  .topo h1 { margin: 0; line-height: 0; }
+  .topo .logo { width: 78%; max-width: 250px; height: auto; }
+  .slogan { margin: 12px 0 0; font-size: .95rem; color: var(--marfim); }
+  .slogan b { color: var(--ouro-logo); }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 16px 16px 120px; }
+  .card h2 { font-size: 1.2rem; display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+  .n { width: 26px; height: 26px; border-radius: 50%; background: var(--bordo); color: #fff; font-family: "Lato", sans-serif; font-size: .85rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+  .produto { display: flex; gap: 12px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--linha); }
+  .produto:last-child { border-bottom: 0; padding-bottom: 0; }
+  .produto .txt { flex: 1; min-width: 0; }
+  .produto h3 { font-size: 1.05rem; color: var(--texto); }
+  .produto p { margin: 2px 0 4px; color: var(--suave); font-size: .88rem; }
+  .preco { color: var(--bordo); font-weight: 700; }
+  .stepper { display: flex; align-items: center; gap: 4px; flex: none; }
+  .stepper button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--linha); background: #fff; color: var(--bordo); font-size: 1.3rem; line-height: 1; cursor: pointer; }
+  .stepper button.mais { background: var(--bordo); color: #fff; border-color: var(--bordo); }
+  .stepper output { min-width: 26px; text-align: center; font-weight: 700; font-size: 1.05rem; }
+  .linha2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .linha2 label { margin-top: 14px; }
+  .linha-num { display: grid; grid-template-columns: 110px 1fr; gap: 10px; }
+  .linha-btn { display: flex; gap: 8px; }
+  .linha-btn input { flex: 1; min-width: 0; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; background: var(--creme); border-radius: 999px; padding: 4px; margin-top: 12px; }
+  .seg button { border: 0; background: transparent; padding: 10px; border-radius: 999px; font-weight: 700; color: var(--suave); cursor: pointer; }
+  .seg button.ativo { background: #fff; color: var(--bordo); box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; color: var(--texto); font-size: .92rem; margin-top: 16px; }
+  .check input { width: 20px; height: 20px; flex: none; margin: 1px 0 0; accent-color: var(--bordo); }
+  .hp { position: absolute; left: -9999px; }
+  .erro-campo { border-color: var(--erro) !important; }
+  .barra { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid var(--linha); padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); z-index: 20; box-shadow: 0 -6px 20px rgba(0,0,0,.06); }
+  .barra .in { max-width: 560px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .barra small { display: block; color: var(--suave); font-size: .8rem; }
+  .barra strong { font-size: 1.25rem; color: var(--bordo); }
+  .barra .btn { padding: 14px 22px; }
+  .resumo { margin-top: 10px; font-size: .92rem; }
+  .resumo div { display: flex; justify-content: space-between; padding: 3px 0; }
+  .resumo .tot { font-weight: 700; border-top: 1px solid var(--linha); margin-top: 4px; padding-top: 8px; font-size: 1.05rem; }
+  #confirmacao { position: fixed; inset: 0; background: var(--off); z-index: 40; overflow: auto; }
+  #confirmacao .wrap { text-align: center; padding-top: 48px; }
+  .selo { width: 72px; height: 72px; border-radius: 50%; background: var(--ok-claro); color: var(--ok); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; font-size: 2rem; }
+  .codigo { font-family: "Cinzel", serif; font-size: 1.4rem; color: var(--bordo); letter-spacing: .1em; }
+  .pix { background: #fff; border: 1px dashed var(--ouro); border-radius: 12px; padding: 12px; margin: 16px 0; word-break: break-all; }
+  footer { text-align: center; color: var(--suave); font-size: .8rem; padding: 8px 16px 24px; }
+</style>
+</head>
+<body>
+<div id="aviso-demo" class="demo-aviso" hidden>Modo demonstração: os pedidos ficam salvos só neste navegador.</div>
+
+<header class="topo">
+  <h1><img class="logo" src="img/logo.png" width="1100" height="399" alt="Casa Lana — por Chef Fabricia Lana"></h1>
+  <p class="slogan">Faça da Casa Lana a sua casa. <b>Peça já!</b></p>
+</header>
+<div class="italia" aria-hidden="true"></div>
+
+<main class="wrap">
+  <form id="form" novalidate autocomplete="on">
+    <section class="card" id="sec-itens">
+      <h2><span class="n">1</span> Escolha suas lasanhas</h2>
+      <div id="produtos"><p style="color:var(--suave)">Carregando cardápio…</p></div>
+    </section>
+
+    <section class="card">
+      <h2><span class="n">2</span> Seus dados</h2>
+      <label for="nome">Nome completo *</label>
+      <input id="nome" name="name" autocomplete="name" maxlength="120" required>
+      <label for="telefone">WhatsApp *</label>
+      <input id="telefone" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(47) 99999-9999" maxlength="16" required>
+      <label>Data de aniversário <small>— no seu dia tem mimo da Chef 🎂</small></label>
+      <div class="linha2" style="margin-top:-8px">
+        <select id="aniv_dia" aria-label="Dia do aniversário"></select>
+        <select id="aniv_mes" aria-label="Mês do aniversário"></select>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="n">3</span> Entrega</h2>
+      <div class="seg" id="tipo" role="radiogroup" aria-label="Tipo de entrega">
+        <button type="button" data-tipo="entrega" class="ativo" role="radio" aria-checked="true">🛵 Entregar</button>
+        <button type="button" data-tipo="retirada" role="radio" aria-checked="false">🏠 Retirar</button>
+      </div>
+
+      <div id="bloco-endereco">
+        <label for="cep">CEP <small>(preenche o endereço sozinho)</small></label>
+        <div class="linha-btn">
+          <input id="cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="88350-000">
+          <button type="button" id="btn-local" class="btn btn-sec">📍 Usar localização</button>
+        </div>
+        <label for="rua">Rua *</label>
+        <input id="rua" autocomplete="address-line1" maxlength="150">
+        <div class="linha-num">
+          <div><label for="numero">Número *</label><input id="numero" inputmode="numeric" maxlength="12"></div>
+          <div><label for="complemento">Complemento</label><input id="complemento" placeholder="Apto, bloco…" maxlength="80"></div>
+        </div>
+        <div class="linha2">
+          <div><label for="bairro">Bairro *</label><input id="bairro" maxlength="80"></div>
+          <div><label for="cidade">Cidade *</label><input id="cidade" autocomplete="address-level2" maxlength="80"></div>
+        </div>
+        <label for="referencia">Ponto de referência</label>
+        <input id="referencia" placeholder="Ex.: casa amarela, perto da padaria" maxlength="150">
+        <div id="frete-info" class="info">Preencha o endereço para calcular o frete.</div>
+      </div>
+      <div id="bloco-retirada" class="info" hidden></div>
+    </section>
+
+    <section class="card">
+      <h2><span class="n">4</span> Quando você quer receber?</h2>
+      <label for="data">Data *</label>
+      <input id="data" type="date" required>
+      <label>Horário *</label>
+      <div class="chips" id="horarios"></div>
+    </section>
+
+    <section class="card">
+      <h2><span class="n">5</span> Pagamento</h2>
+      <div class="chips" id="pagamentos" style="margin-top:12px">
+        <label class="chip"><input type="radio" name="pag" value="pix"><span>Pix</span></label>
+        <label class="chip"><input type="radio" name="pag" value="dinheiro"><span>Dinheiro</span></label>
+        <label class="chip"><input type="radio" name="pag" value="cartao_credito"><span>Cartão de crédito</span></label>
+        <label class="chip"><input type="radio" name="pag" value="cartao_debito"><span>Cartão de débito</span></label>
+      </div>
+      <div id="bloco-troco" hidden>
+        <label for="troco">Troco para quanto? <small>(deixe vazio se não precisar)</small></label>
+        <input id="troco" inputmode="decimal" placeholder="Ex.: 100">
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="n">6</span> Para finalizar</h2>
+      <label for="obs">Observações</label>
+      <textarea id="obs" maxlength="500" placeholder="Algum recado para a Chef ou para a entrega?"></textarea>
+      <label for="origem">Como conheceu a Casa Lana?</label>
+      <select id="origem">
+        <option value="">Selecione</option>
+        <option>Instagram</option><option>Indicação de amigo/família</option><option>WhatsApp</option>
+        <option>Já sou cliente</option><option>Evento / degustação</option><option>Outro</option>
+      </select>
+      <label class="check"><input type="checkbox" id="aceita" checked> Quero receber novidades, lançamentos e o mimo de aniversário pelo WhatsApp.</label>
+      <div class="resumo" id="resumo"></div>
+      <input type="text" id="hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    </section>
+  </form>
+  <footer>Casa Lana · por Chef Fabricia Lana · Seus dados são usados só para entregar seu pedido.</footer>
+</main>
+
+<div class="barra"><div class="in">
+  <div><small id="resumo-itens">Escolha suas lasanhas</small><strong id="total">R$ 0,00</strong></div>
+  <button type="button" id="enviar" class="btn btn-primario">Fazer pedido</button>
+</div></div>
+
+<div id="confirmacao" hidden>
+  <div class="wrap">
+    <div class="selo">✓</div>
+    <h2>Pedido recebido!</h2>
+    <p>Código do pedido</p>
+    <p class="codigo" id="conf-codigo"></p>
+    <p>Agora é só enviar a mensagem no WhatsApp para a Casa Lana confirmar seu pedido.</p>
+    <div id="conf-pix" class="pix" hidden></div>
+    <a id="conf-whats" class="btn btn-whats" style="width:100%;padding:16px" href="#">Enviar no WhatsApp</a>
+    <p style="color:var(--suave);font-size:.85rem;margin-top:18px">Obrigado por fazer da Casa Lana a sua casa ❤</p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="db.js"></script>
+<script>
+(function () {
+  const C = window.CASA_LANA;
+  const $ = (s) => document.querySelector(s);
+  const brl = (v) => v == null ? "a combinar" : Number(v).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  const MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+  const PAG = { pix: "Pix", dinheiro: "Dinheiro", cartao_credito: "Cartão de crédito", cartao_debito: "Cartão de débito" };
+
+  const st = { produtos: [], faixas: [], qtd: {}, tipo: "entrega", coords: null, viaGps: false, dist: null, geo: "vazio", enviando: false };
+
+  function toast(msg, ms = 3200) {
+    const t = document.createElement("div"); t.className = "toast"; t.textContent = msg;
+    document.body.appendChild(t); setTimeout(() => t.remove(), ms);
+  }
+
+  // ---------- Cardápio ----------
+  function renderProdutos() {
+    const box = $("#produtos");
+    if (!st.produtos.length) { box.innerHTML = "<p>Nenhum sabor disponível no momento.</p>"; return; }
+    box.innerHTML = "";
+    st.produtos.forEach((p) => {
+      st.qtd[p.id] = st.qtd[p.id] || 0;
+      const el = document.createElement("div"); el.className = "produto";
+      el.innerHTML = `<div class="txt"><h3></h3><p class="desc"></p><span class="preco"></span> <small style="color:var(--suave)"></small></div>
+        <div class="stepper"><button type="button" class="menos" aria-label="Remover">−</button><output>0</output><button type="button" class="mais" aria-label="Adicionar">+</button></div>`;
+      el.querySelector("h3").textContent = p.nome;
+      if (p.selo) { const s = document.createElement("span"); s.className = "selo-novo"; s.textContent = p.selo; el.querySelector("h3").appendChild(s); }
+      el.querySelector(".desc").textContent = p.descricao || "";
+      el.querySelector(".preco").textContent = brl(p.preco);
+      el.querySelector("small").textContent = p.peso_g ? `· ${p.peso_g} g` : "";
+      const out = el.querySelector("output");
+      el.querySelector(".mais").onclick = () => { if (st.qtd[p.id] < 50) st.qtd[p.id]++; out.value = st.qtd[p.id]; atualizar(); };
+      el.querySelector(".menos").onclick = () => { if (st.qtd[p.id] > 0) st.qtd[p.id]--; out.value = st.qtd[p.id]; atualizar(); };
+      box.appendChild(el);
+    });
+  }
+
+  function itens() { return st.produtos.filter((p) => st.qtd[p.id] > 0).map((p) => ({ produto: p.id, qtd: st.qtd[p.id], p })); }
+
+  function calc() {
+    const its = itens();
+    const sub = its.reduce((s, i) => s + i.p.preco * i.qtd, 0);
+    const frete = DB.freteDe(st.dist, st.tipo, st.faixas);
+    return { its, sub, frete, total: sub + (frete || 0), un: its.reduce((s, i) => s + i.qtd, 0) };
+  }
+
+  function atualizar() {
+    const c = calc();
+    $("#total").textContent = brl(c.total);
+    $("#resumo-itens").textContent = c.un ? `${c.un} lasanha${c.un > 1 ? "s" : ""}` + (st.tipo === "entrega" ? (c.frete == null ? " · frete a combinar" : ` + frete ${brl(c.frete)}`) : " · retirada") : "Escolha suas lasanhas";
+    const r = $("#resumo");
+    if (!c.un) { r.innerHTML = ""; return; }
+    r.innerHTML = "";
+    const linha = (a, b, cls) => { const d = document.createElement("div"); if (cls) d.className = cls; const s1 = document.createElement("span"); s1.textContent = a; const s2 = document.createElement("span"); s2.textContent = b; d.append(s1, s2); r.appendChild(d); };
+    c.its.forEach((i) => linha(`${i.qtd}x ${i.p.nome}`, brl(i.p.preco * i.qtd)));
+    linha(st.tipo === "retirada" ? "Retirada" : "Frete", st.tipo === "retirada" ? "grátis" : brl(c.frete));
+    linha("Total", brl(c.total), "tot");
+  }
+
+  // ---------- Aniversário ----------
+  function preencherAniv() {
+    const d = $("#aniv_dia"), m = $("#aniv_mes");
+    d.innerHTML = '<option value="">Dia</option>' + Array.from({ length: 31 }, (_, i) => `<option>${i + 1}</option>`).join("");
+    m.innerHTML = '<option value="">Mês</option>' + MESES.map((n, i) => `<option value="${i + 1}">${n}</option>`).join("");
+  }
+
+  // ---------- Data e horário ----------
+  const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  function primeiraData() {
+    const d = new Date();
+    if (d.getHours() >= (C.horaLimiteMesmoDia ?? 15)) d.setDate(d.getDate() + 1);
+    let guard = 0;
+    while ((C.diasSemEntrega || []).includes(d.getDay()) && guard++ < 7) d.setDate(d.getDate() + 1);
+    return d;
+  }
+  function configurarData() {
+    const min = iso(primeiraData()); const max = new Date(); max.setDate(max.getDate() + 30);
+    $("#data").min = min; $("#data").max = iso(max); $("#data").value = min;
+    $("#horarios").innerHTML = (C.horarios || []).map((h, i) => `<label class="chip"><input type="radio" name="hor" value="${h}"><span>${h}</span></label>`).join("");
+  }
+
+  // ---------- Endereço e frete ----------
+  function setFreteInfo(cls, txt) { const el = $("#frete-info"); el.className = "info " + cls; el.textContent = txt; }
+
+  function aplicarDistancia(coords, aproximado) {
+    st.coords = coords;
+    st.dist = Math.round(DB.distanciaKm(C.cozinha, coords) * 10) / 10;
+    const f = DB.freteDe(st.dist, "entrega", st.faixas);
+    if (f == null) setFreteInfo("alerta", `Você está a ~${st.dist.toLocaleString("pt-BR")} km. Fora da nossa área padrão: o frete será combinado no WhatsApp.`);
+    else setFreteInfo("ok", `Frete: ${brl(f)} (~${st.dist.toLocaleString("pt-BR")} km)${aproximado ? " · calculado pelo bairro" : ""}`);
+    atualizar();
+  }
+
+  async function nominatim(q) {
+    const url = "https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=br&q=" + encodeURIComponent(q);
+    const r = await fetch(url, { headers: { "Accept-Language": "pt-BR" } });
+    const j = await r.json();
+    return j && j[0] ? { lat: +j[0].lat, lng: +j[0].lon } : null;
+  }
+
+  let geoTimer = null, geoSeq = 0;
+  function agendarGeo() {
+    if (st.viaGps) return;
+    clearTimeout(geoTimer);
+    geoTimer = setTimeout(geocodificar, 900);
+  }
+  async function geocodificar() {
+    const rua = $("#rua").value.trim(), num = $("#numero").value.trim(), bairro = $("#bairro").value.trim(), cid = $("#cidade").value.trim() || C.cidadePadrao;
+    if (!rua && !bairro) return;
+    const seq = ++geoSeq;
+    setFreteInfo("", "Calculando frete…");
+    const tentativas = [];
+    if (rua && num) tentativas.push([`${rua}, ${num}, ${bairro}, ${cid}, ${C.uf}`, false]);
+    if (rua) tentativas.push([`${rua}, ${cid}, ${C.uf}`, false]);
+    if (bairro) tentativas.push([`${bairro}, ${cid}, ${C.uf}`, true]);
+    try {
+      for (const [q, aprox] of tentativas) {
+        const c = await nominatim(q);
+        if (seq !== geoSeq) return;
+        if (c) { aplicarDistancia(c, aprox); return; }
+      }
+    } catch (e) { /* segue para frete a combinar */ }
+    if (seq !== geoSeq) return;
+    st.dist = null; st.coords = null;
+    setFreteInfo("alerta", "Não encontramos o endereço no mapa. Pode seguir: o frete será confirmado no WhatsApp. Dica: toque em 📍 Usar localização.");
+    atualizar();
+  }
+
+  async function buscarCep() {
+    const cep = $("#cep").value.replace(/\D/g, "");
+    if (cep.length !== 8) return;
+    try {
+      const j = await (await fetch(`https://viacep.com.br/ws/${cep}/json/`)).json();
+      if (j.erro) { toast("CEP não encontrado. Preencha o endereço manualmente."); return; }
+      if (j.logradouro) $("#rua").value = j.logradouro;
+      if (j.bairro) $("#bairro").value = j.bairro;
+      if (j.localidade) $("#cidade").value = j.localidade;
+      st.viaGps = false;
+      $("#numero").focus();
+      agendarGeo();
+    } catch (e) { toast("Não foi possível buscar o CEP agora."); }
+  }
+
+  function usarLocalizacao() {
+    if (!navigator.geolocation) { toast("Seu navegador não permite localização."); return; }
+    const b = $("#btn-local"); b.disabled = true; b.textContent = "Localizando…";
+    navigator.geolocation.getCurrentPosition(async (pos) => {
+      const c = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+      st.viaGps = true; aplicarDistancia(c, false);
+      b.disabled = false; b.textContent = "📍 Localização ok";
+      try {
+        const j = await (await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&addressdetails=1&lat=${c.lat}&lon=${c.lng}`, { headers: { "Accept-Language": "pt-BR" } })).json();
+        const a = j.address || {};
+        if (a.road && !$("#rua").value) $("#rua").value = a.road;
+        if (a.house_number && !$("#numero").value) $("#numero").value = a.house_number;
+        const bairro = a.suburb || a.neighbourhood || a.city_district || a.quarter;
+        if (bairro && !$("#bairro").value) $("#bairro").value = bairro;
+        const cid = a.city || a.town || a.village;
+        if (cid) $("#cidade").value = cid;
+        if (a.postcode && !$("#cep").value) $("#cep").value = a.postcode;
+        toast("Confira o endereço e o número da casa.");
+      } catch (e) {}
+    }, () => { b.disabled = false; b.textContent = "📍 Usar localização"; toast("Não conseguimos sua localização. Preencha o endereço."); },
+    { enableHighAccuracy: true, timeout: 12000 });
+  }
+
+  function setTipo(tipo) {
+    st.tipo = tipo;
+    document.querySelectorAll("#tipo button").forEach((b) => { const on = b.dataset.tipo === tipo; b.classList.toggle("ativo", on); b.setAttribute("aria-checked", on); });
+    $("#bloco-endereco").hidden = tipo !== "entrega";
+    $("#bloco-retirada").hidden = tipo !== "retirada";
+    $("#bloco-retirada").textContent = `Retirada grátis em ${C.cozinha.endereco}. Enviaremos o endereço completo pelo WhatsApp.`;
+    atualizar();
+  }
+
+  // ---------- Máscaras ----------
+  function mascaraTel(v) {
+    const d = v.replace(/\D/g, "").slice(0, 11);
+    if (d.length <= 2) return d.length ? `(${d}` : "";
+    if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
+    if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+    return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+  }
+
+  // ---------- Validação e envio ----------
+  function falha(sel, msg) {
+    const el = $(sel); if (el) { el.classList.add("erro-campo"); el.scrollIntoView({ behavior: "smooth", block: "center" }); if (el.focus) setTimeout(() => el.focus({ preventScroll: true }), 300); }
+    toast(msg); return false;
+  }
+  function validar() {
+    document.querySelectorAll(".erro-campo").forEach((e) => e.classList.remove("erro-campo"));
+    if (!calc().un) return falha("#sec-itens", "Escolha pelo menos uma lasanha.");
+    if ($("#nome").value.trim().length < 3) return falha("#nome", "Informe seu nome.");
+    const tel = $("#telefone").value.replace(/\D/g, "");
+    if (tel.length < 10) return falha("#telefone", "Informe um WhatsApp válido com DDD.");
+    const dia = $("#aniv_dia").value, mes = $("#aniv_mes").value;
+    if ((dia && !mes) || (!dia && mes)) return falha(dia ? "#aniv_mes" : "#aniv_dia", "Complete o dia e o mês do aniversário.");
+    if (st.tipo === "entrega") {
+      if (!$("#rua").value.trim()) return falha("#rua", "Informe a rua.");
+      if (!$("#numero").value.trim()) return falha("#numero", "Informe o número.");
+      if (!$("#bairro").value.trim()) return falha("#bairro", "Informe o bairro.");
+      if (!$("#cidade").value.trim()) return falha("#cidade", "Informe a cidade.");
+    }
+    const data = $("#data").value;
+    if (!data || data < $("#data").min || data > $("#data").max) return falha("#data", "Escolha uma data de entrega válida.");
+    const dow = new Date(data + "T12:00:00").getDay();
+    if ((C.diasSemEntrega || []).includes(dow)) return falha("#data", "Não entregamos neste dia da semana. Escolha outra data.");
+    if (!document.querySelector("input[name=hor]:checked")) return falha("#horarios", "Escolha o horário de entrega.");
+    if (!document.querySelector("input[name=pag]:checked")) return falha("#pagamentos", "Escolha a forma de pagamento.");
+    return true;
+  }
+
+  function montarPedido() {
+    const pag = document.querySelector("input[name=pag]:checked").value;
+    const troco = parseFloat(($("#troco").value || "").replace(",", "."));
+    const ent = st.tipo === "entrega";
+    return {
+      cliente_nome: $("#nome").value.trim(),
+      telefone: $("#telefone").value.replace(/\D/g, ""),
+      aniversario_dia: $("#aniv_dia").value ? +$("#aniv_dia").value : null,
+      aniversario_mes: $("#aniv_mes").value ? +$("#aniv_mes").value : null,
+      tipo_entrega: st.tipo,
+      cep: ent ? $("#cep").value.replace(/\D/g, "") || null : null,
+      rua: ent ? $("#rua").value.trim() : null,
+      numero_end: ent ? $("#numero").value.trim() : null,
+      complemento: ent ? $("#complemento").value.trim() || null : null,
+      bairro: ent ? $("#bairro").value.trim() : null,
+      cidade: ent ? $("#cidade").value.trim() : null,
+      referencia: ent ? $("#referencia").value.trim() || null : null,
+      lat: ent && st.coords ? st.coords.lat : null,
+      lng: ent && st.coords ? st.coords.lng : null,
+      distancia_km: ent ? st.dist : null,
+      data_entrega: $("#data").value,
+      horario_entrega: document.querySelector("input[name=hor]:checked").value,
+      pagamento: pag,
+      troco_para: pag === "dinheiro" && troco > 0 ? troco : null,
+      itens: itens().map((i) => ({ produto: i.produto, qtd: i.qtd })),
+      observacoes: $("#obs").value.trim() || null,
+      como_conheceu: $("#origem").value || null,
+      aceita_mensagens: $("#aceita").checked
+    };
+  }
+
+  function mensagemWhats(p, codigo) {
+    const c = calc();
+    const dt = new Date(p.data_entrega + "T12:00:00").toLocaleDateString("pt-BR", { weekday: "long", day: "2-digit", month: "2-digit" });
+    const L = [];
+    L.push(`*Novo pedido Casa Lana* · #${codigo}`, "");
+    c.its.forEach((i) => L.push(`🍝 ${i.qtd}x ${i.p.nome}${i.p.peso_g ? ` (${i.p.peso_g} g)` : ""} — ${brl(i.p.preco * i.qtd)}`));
+    L.push("", `👤 ${p.cliente_nome}`);
+    if (p.tipo_entrega === "entrega") {
+      L.push(`📍 ${p.rua}, ${p.numero_end}${p.complemento ? " — " + p.complemento : ""} — ${p.bairro}, ${p.cidade}`);
+      if (p.referencia) L.push(`   Ref.: ${p.referencia}`);
+    } else L.push("🏠 Vou retirar");
+    L.push(`📅 ${dt} · ${p.horario_entrega}`);
+    L.push(`💳 ${PAG[p.pagamento]}${p.troco_para ? ` (troco para ${brl(p.troco_para)})` : ""}`);
+    if (p.observacoes) L.push(`📝 ${p.observacoes}`);
+    L.push("", `Subtotal: ${brl(c.sub)}`);
+    if (p.tipo_entrega === "entrega") L.push(`Frete: ${brl(c.frete)}${p.distancia_km != null ? ` (~${p.distancia_km.toLocaleString("pt-BR")} km)` : ""}`);
+    L.push(`*Total: ${brl(c.total)}*${c.frete == null && p.tipo_entrega === "entrega" ? " + frete" : ""}`);
+    return L.join("\n");
+  }
+
+  async function enviar() {
+    if (st.enviando) return;
+    if ($("#hp").value) return; // robô
+    if (!validar()) return;
+    const btn = $("#enviar"); st.enviando = true; btn.disabled = true; btn.textContent = "Enviando…";
+    const pedido = montarPedido();
+    try {
+      const codigo = await DB.criarPedido(pedido);
+      const link = `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(mensagemWhats(pedido, codigo))}`;
+      $("#conf-codigo").textContent = "#" + codigo;
+      $("#conf-whats").href = link;
+      if (pedido.pagamento === "pix" && C.chavePix) {
+        const box = $("#conf-pix"); box.hidden = false;
+        box.innerHTML = "<strong>Chave Pix</strong><br>";
+        box.appendChild(document.createTextNode(C.chavePix));
+        box.insertAdjacentHTML("beforeend", "<br><small>Envie o comprovante no WhatsApp 😉</small>");
+      }
+      $("#confirmacao").hidden = false; window.scrollTo(0, 0);
+      setTimeout(() => { window.location.href = link; }, 1500);
+    } catch (e) {
+      console.error(e);
+      toast("Não conseguimos registrar o pedido. Tente de novo ou chame no WhatsApp.", 5000);
+      btn.disabled = false; btn.textContent = "Fazer pedido"; st.enviando = false;
+    }
+  }
+
+  // ---------- Início ----------
+  async function init() {
+    $("#aviso-demo").hidden = !DB.demo;
+    $("#cidade").value = C.cidadePadrao || "";
+    preencherAniv(); configurarData();
+    if (!C.permiteRetirada) document.querySelector('#tipo button[data-tipo=retirada]').hidden = true, $("#tipo").style.gridTemplateColumns = "1fr";
+    document.querySelectorAll("#tipo button").forEach((b) => b.onclick = () => setTipo(b.dataset.tipo));
+    $("#cep").addEventListener("input", (e) => { const d = e.target.value.replace(/\D/g, "").slice(0, 8); e.target.value = d.length > 5 ? d.slice(0, 5) + "-" + d.slice(5) : d; if (d.length === 8) buscarCep(); });
+    ["#rua", "#numero", "#bairro", "#cidade"].forEach((s) => $(s).addEventListener("input", agendarGeo));
+    $("#btn-local").onclick = usarLocalizacao;
+    $("#telefone").addEventListener("input", (e) => e.target.value = mascaraTel(e.target.value));
+    document.querySelectorAll("input[name=pag]").forEach((r) => r.onchange = () => $("#bloco-troco").hidden = r.value !== "dinheiro" || !r.checked);
+    document.addEventListener("input", (e) => e.target.classList && e.target.classList.remove("erro-campo"));
+    $("#enviar").onclick = enviar;
+    $("#form").onsubmit = (e) => { e.preventDefault(); enviar(); };
+    try {
+      [st.produtos, st.faixas] = await Promise.all([DB.produtos(true), DB.faixas()]);
+      renderProdutos(); atualizar();
+    } catch (e) {
+      console.error(e);
+      $("#produtos").innerHTML = `<p>Não foi possível carregar o cardápio. <a href="https://wa.me/${C.whatsapp}">Peça pelo WhatsApp</a>.</p>`;
+    }
+  }
+  init();
+})();
+</script>
+</body>
+</html>
